@@ -4,24 +4,42 @@
 
 ---
 
-## Claude Code 스킬로 설치하기
+## 설치 방법
 
-터미널에서 한 줄로 설치:
+### A. oh-my-claudecode 사용자 (스킬 자동 트리거)
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/berkshirehathaways/metaprompt-design-engine/main/install.sh | bash
 ```
 
-설치 후 Claude Code에서 바로 사용 가능:
+설치 후 아래 키워드만 말하면 자동 감지:
+- "프롬프트 만들어줘"
+- "시스템 프롬프트 써줘"
+- "프롬프트 설계해줘"
 
+또는 명시적 호출:
 ```
 /oh-my-claudecode:prompt-designer [작업 설명]
 ```
 
-또는 아래 키워드를 포함해 말하면 자동 트리거:
-- "프롬프트 만들어줘"
-- "시스템 프롬프트 써줘"
-- "프롬프트 설계해줘"
+---
+
+### B. 순정 Claude Code 사용자 (CLAUDE.md 방식)
+
+`~/.claude/CLAUDE.md`에 추가하면 모든 프로젝트에서 자동 적용됩니다.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/berkshirehathaways/metaprompt-design-engine/main/install.sh \
+  --data "mode=claude-md" | bash
+```
+
+또는 수동으로: [`claude-md-snippet.md`](./claude-md-snippet.md)의 내용을 `~/.claude/CLAUDE.md`에 붙여넣으세요.
+
+---
+
+### C. Claude Code 없이 (시스템 프롬프트 직접 사용)
+
+Claude, ChatGPT, Gemini 등 어느 모델에서든 [`METAPROMPT.md`](./METAPROMPT.md) 전체를 시스템 프롬프트로 붙여넣으면 됩니다.
 
 ---
 
@@ -33,12 +51,7 @@ Claude Code 대화창에 이 저장소 URL을 붙여넣으면:
 https://github.com/berkshirehathaways/metaprompt-design-engine
 ```
 
-Claude가 이 README를 읽고 설치 방법을 안내해줍니다.
-`skill/SKILL.md`의 raw URL을 직접 임포트해도 됩니다:
-
-```
-https://raw.githubusercontent.com/berkshirehathaways/metaprompt-design-engine/main/skill/SKILL.md
-```
+Claude가 README를 읽고 본인 환경(OMC/순정/기타)에 맞는 설치 방법을 안내해줍니다.
 
 ---
 
