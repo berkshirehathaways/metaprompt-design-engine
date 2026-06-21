@@ -2,6 +2,7 @@
 # Metaprompt Design Engine — Installer
 
 BASE_URL="https://raw.githubusercontent.com/berkshirehathaways/metaprompt-design-engine/main"
+MODE="${1:-auto}"
 
 install_omc_skill() {
   SKILL_DIR="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills/omc-learned/prompt-designer"
@@ -40,8 +41,14 @@ install_claude_md() {
   fi
 }
 
-# oh-my-claudecode 감지
-if [ -d "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/plugins" ] || [ -d "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills" ]; then
+if [ "$MODE" = "--omc-skill" ]; then
+  install_omc_skill
+elif [ "$MODE" = "--claude-md" ]; then
+  install_claude_md
+elif [ "$MODE" != "auto" ]; then
+  echo "Usage: install.sh [--omc-skill|--claude-md]"
+  exit 2
+elif [ -d "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/plugins" ] || [ -d "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills" ]; then
   install_omc_skill
 else
   install_claude_md
